@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tarjetas de inglés</title>
+<link rel="manifest" href="manifest.json">
+<meta name="claude:search" content="Tarjetas para aprender palabras frecuentes del inglés con repetición espaciada. Muestra cada palabra, cómo se pronuncia y su traducción al español, con audio. Flashcards de vocabulario.">
+<style>
+:root{color-scheme:light;--bg:#e8eef7;--card:#fff;--ink:#14213d;--soft:#53607a;--acc:#2546c7;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101728;--card:#1b253d;--ink:#eef2fb;--soft:#a9b4cc;--acc:#8ea6ff;--on:#101728}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#101728;--card:#1b253d;--ink:#eef2fb;--soft:#a9b4cc;--acc:#8ea6ff;--on:#101728}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif}
+main{max-width:26rem;margin:auto;padding:1rem;text-align:center}
+h1{font-size:1.2rem}
+p{color:var(--soft)}
+#card{background:var(--card);border-radius:1.2rem;min-height:17rem;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:1rem;border-top:.5rem solid var(--acc)}
+#word{font-size:3rem;font-weight:700}
+#pron{font-size:1.4rem;color:var(--acc)}
+#es{font-size:1.6rem;min-height:2rem;margin:1rem}
+button{font:inherit;padding:.8rem 1rem;border-radius:.7rem;border:2px solid var(--acc);background:var(--acc);color:var(--on);cursor:pointer}
+button.alt{background:transparent;color:var(--acc)}
+.row{display:flex;gap:.6rem;margin-top:1rem}.row button{flex:1}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Tarjetas de inglés</h1>
+<p id="stats"></p>
+<div id="card">
+<div id="word" lang="en"></div>
+<div id="pron"></div>
+<div id="es"></div>
+<button class="alt" id="say">Escuchar</button>
+</div>
+<div class="row" id="front"><button id="show">Ver significado</button></div>
+<div class="row" id="back" hidden><button class="alt" id="no">No la sabía</button><button id="yes">La sabía</button></div>
+<p id="msg">La pronunciación escrita es aproximada: la sílaba en mayúsculas suena más fuerte.</p>
+</main>
+<script>
+const D=`the|el, la|de
+be|ser, estar|bi
+and|y|and
+of|de|ov
+to|a, para|tu
+a|un, una|a
+in|en|in
+have|tener|jav
+I|yo|ái
+it|eso|it
+for|para, por|for
+not|no|not
+on|sobre, en|on
+with|con|uid
+he|él|ji
+as|como|as
+you|tú, usted|iu
+do|hacer|du
+at|en|at
+this|este, esto|dis
+but|pero|bat
+his|su (de él)|jis
+by|por|bái
+from|de, desde|from
+they|ellos|déi
+we|nosotros|ui
+say|decir|séi
+her|su (de ella)|jer
+she|ella|shi
+or|o|or
+will|(futuro)|uil
+my|mi|mái
+one|uno|uan
+all|todo|ol
+would|(condicional)|ud
+there|allí|der
+their|su (de ellos)|der
+what|qué|uot
+so|así que|sóu
+up|arriba|ap
+out|afuera|áut
+if|si|if
+about|sobre, acerca de|a-BÁUT
+who|quién|ju
+get|conseguir|guet
+which|cuál|uich
+go|ir|góu
+me|me, a mí|mi
+when|cuando|uen
+make|hacer, fabricar|méik
+can|poder|kan
+like|gustar, como|láik
+time|tiempo, hora|táim
+no|no|nóu
+just|solo, justo|yast
+him|lo, le (a él)|jim
+know|saber, conocer|nóu
+take|tomar|téik
+people|gente|PÍ-pol
+into|dentro de|ÍN-tu
+year|año|íer
+your|tu, su|ior
+good|bueno|gud
+some|algo de, algunos|sam
+could|podría|kud
+them|los, les|dem
+see|ver|si
+other|otro|Á-der
+than|que (comparación)|dan
+then|entonces|den
+now|ahora|náu
+look|mirar|luk
+only|solo|ÓUN-li
+come|venir|kam
+over|encima de|ÓU-ver
+think|pensar|zink
+also|también|ÓL-sou
+back|atrás, espalda|bak
+after|después|ÁF-ter
+use|usar|iús
+two|dos|tu
+how|cómo|jáu
+our|nuestro|ÁU-er
+work|trabajo|uerk
+first|primero|ferst
+well|bien|uel
+way|camino, manera|uéi
+even|incluso|Í-ven
+new|nuevo|niú
+want|querer|uont
+because|porque|bi-KÓS
+any|cualquier|É-ni
+these|estos|díis
+give|dar|guiv
+day|día|déi
+most|la mayoría|móust
+us|nos|as
+is|es, está|is
+water|agua|UÓ-ter
+food|comida|fud
+house|casa|jáus
+man|hombre|man
+woman|mujer|UÚ-man
+child|niño|cháild
+world|mundo|uerld
+life|vida|láif
+hand|mano|jand
+eye|ojo|ái
+place|lugar|pléis
+week|semana|uík
+school|escuela|skul
+friend|amigo|frend
+family|familia|FÁ-mi-li
+money|dinero|MÁ-ni
+night|noche|náit
+name|nombre|néim
+big|grande|big
+small|pequeño|smol
+old|viejo|óuld
+long|largo|long
+little|poco, pequeño|LÍ-tol
+great|genial|gréit
+high|alto|jái
+right|correcto, derecha|ráit
+left|izquierda|left
+eat|comer|it
+drink|beber|drink
+sleep|dormir|slíip
+speak|hablar|spíik
+read|leer|ríid
+write|escribir|ráit
+learn|aprender|lern
+help|ayudar|jelp
+need|necesitar|níid
+feel|sentir|fíil
+find|encontrar|fáind
+tell|contar, decir|tel
+ask|preguntar|ask
+call|llamar|kol
+buy|comprar|bái
+play|jugar|pléi
+walk|caminar|uók
+love|amar|lav
+open|abrir|ÓU-pen
+today|hoy|tu-DÉI
+tomorrow|mañana|tu-MÓ-rou
+yesterday|ayer|IÉS-ter-dei
+always|siempre|ÓL-ueis
+never|nunca|NÉ-ver
+here|aquí|jíer
+where|dónde|uer
+why|por qué|uái
+very|muy|VÉ-ri
+more|más|mor
+many|muchos|MÉ-ni`.split("\n").map(l=>l.split("|"));
+const DAYS=[0,1,3,7,14,30],DAY=864e5,KEY="tarjetas-en";
+let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+let cur,again=[];
+const $=id=>document.getElementById(id);
+function next(){
+ const now=Date.now();
+ let due=D.filter(c=>S[c[0]]&&S[c[0]].t<=now);
+ due.sort((a,b)=>S[a[0]].t-S[b[0]].t);
+ cur=due[0]||D.find(c=>!S[c[0]])||null;
+ const seen=Object.keys(S).length;
+ $("stats").textContent=`Vistas ${seen} de ${D.length}. Para repasar: ${due.length}.`;
+ $("card").hidden=$("front").hidden=!cur;$("back").hidden=true;
+ if(!cur){$("msg").textContent="¡Terminaste por hoy! Volvé mañana para repasar.";return}
+ $("word").textContent=cur[0];$("pron").textContent="se dice: "+cur[2];$("es").textContent="";
+}
+function answer(ok){
+ const box=ok?Math.min((S[cur[0]]?.b||0)+1,5):0;
+ S[cur[0]]={b:box,t:Date.now()+(ok?DAYS[box]*DAY:6e4)};
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ next();
+}
+$("show").onclick=()=>{$("es").textContent=cur[1];$("front").hidden=true;$("back").hidden=false};
+$("yes").onclick=()=>answer(true);
+$("no").onclick=()=>answer(false);
+$("say").onclick=()=>{
+ if(!window.speechSynthesis){$("msg").textContent="Este navegador no tiene audio. Usá la pronunciación escrita.";return}
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(cur[0]);u.lang="en-US";u.rate=.8;speechSynthesis.speak(u);
+};
+next();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
