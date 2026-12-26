@@ -27,6 +27,7 @@ button.alt{background:transparent;color:var(--acc)}
 <body>
 <main>
 <h1>Tarjetas de inglés</h1>
+<div class="row" style="margin:0 0 .5rem"><button id="mw">Palabras</button><button id="mf" class="alt">Frases</button></div>
 <p id="stats"></p>
 <div id="card">
 <div id="word" lang="en"></div>
@@ -194,20 +195,123 @@ why|por qué|uái
 very|muy|VÉ-ri
 more|más|mor
 many|muchos|MÉ-ni`.split("\n").map(l=>l.split("|"));
+const F=`How are you?|¿Cómo estás?|jáu ar iu
+Nice to meet you|Mucho gusto|náis tu míit iu
+What's your name?|¿Cómo te llamás?|uots ior néim
+My name is...|Me llamo...|mái néim is
+Where are you from?|¿De dónde sos?|uer ar iu from
+I'm from Argentina|Soy de Argentina|áim from ar-yen-TÍ-na
+See you later|Hasta luego|si iu LÉI-ter
+Have a nice day|Que tengas un buen día|jav a náis déi
+Thank you very much|Muchas gracias|zenk iu VÉ-ri mach
+You're welcome|De nada|ior UÉL-kam
+Excuse me|Disculpe|iks-KIÚS mi
+I'm sorry|Lo siento|áim SÓ-ri
+No problem|No hay problema|nóu PRÓ-blem
+I don't understand|No entiendo|ái dóunt an-der-STÁND
+Can you repeat that?|¿Podés repetir eso?|kan iu ri-PÍIT dat
+Speak slowly, please|Hablá despacio, por favor|spíik SLÓU-li, plíis
+How do you say...?|¿Cómo se dice...?|jáu du iu séi
+What does it mean?|¿Qué significa?|uot das it míin
+I don't know|No sé|ái dóunt nóu
+I think so|Creo que sí|ái zink sóu
+Of course|Por supuesto|ov kors
+Can you help me?|¿Me podés ayudar?|kan iu jelp mi
+How much is it?|¿Cuánto cuesta?|jáu mach is it
+I would like...|Quisiera...|ái ud láik
+Where is the bathroom?|¿Dónde está el baño?|uer is de BÁZ-rum
+What time is it?|¿Qué hora es?|uot táim is it
+I'm hungry|Tengo hambre|áim JÁN-gri
+I'm tired|Estoy cansado|áim TÁI-erd
+Let's go|Vamos|lets góu
+Wait a minute|Esperá un momento|uéit a MÍ-nit
+It doesn't matter|No importa|it DÁ-sent MÁ-ter
+Take care|Cuidate|téik ker
+Good morning|Buenos días|gud MÓR-ning
+Good night|Buenas noches|gud náit
+How's it going?|¿Cómo va?|jáus it GÓU-ing
+I'm fine, thanks|Estoy bien, gracias|áim fáin, zenks
+And you?|¿Y vos?|and iu
+Long time no see|Tanto tiempo|long táim nóu si
+See you tomorrow|Hasta mañana|si iu tu-MÓ-rou
+How old are you?|¿Cuántos años tenés?|jáu óuld ar iu
+What do you do?|¿A qué te dedicás?|uot du iu du
+Where do you live?|¿Dónde vivís?|uer du iu liv
+Do you speak Spanish?|¿Hablás español?|du iu spíik SPÁ-nish
+I'm learning English|Estoy aprendiendo inglés|áim LÉR-ning ÍN-glish
+I speak a little|Hablo un poco|ái spíik a LÍ-tol
+What happened?|¿Qué pasó?|uot JÁ-pend
+What's wrong?|¿Qué pasa?|uots rong
+Are you okay?|¿Estás bien?|ar iu óu-KÉI
+Don't worry|No te preocupes|dóunt UÉ-ri
+Take it easy|Tomalo con calma|téik it Í-si
+Good luck|Buena suerte|gud lak
+Congratulations|Felicitaciones|kon-grat-iu-LÉI-shons
+Happy birthday|Feliz cumpleaños|JÁ-pi BÉRZ-dei
+Merry Christmas|Feliz Navidad|MÉ-ri KRÍS-mas
+I agree|Estoy de acuerdo|ái a-GRÍ
+You're right|Tenés razón|ior ráit
+Are you sure?|¿Estás seguro?|ar iu shur
+I'm not sure|No estoy seguro|áim not shur
+Maybe later|Quizás más tarde|MÉI-bi LÉI-ter
+Not yet|Todavía no|not iet
+Me too|Yo también|mi tu
+Me neither|Yo tampoco|mi NÍ-der
+That's great|Qué bueno|dats gréit
+That's too bad|Qué lástima|dats tu bad
+Never mind|Olvidalo|NÉ-ver máind
+It's up to you|Como quieras|its ap tu iu
+I have no idea|No tengo idea|ái jav nóu ái-DÍ-a
+What do you think?|¿Qué te parece?|uot du iu zink
+I'd love to|Me encantaría|áid lav tu
+I can't|No puedo|ái kant
+I have to go|Me tengo que ir|ái jav tu góu
+I'm on my way|Estoy en camino|áim on mái uéi
+I'm running late|Estoy llegando tarde|áim RÁ-ning léit
+Hurry up|Apurate|JÉ-ri ap
+Come here|Vení acá|kam jíer
+Sit down, please|Sentate, por favor|sit dáun, plíis
+Just a moment|Un momento|yast a MÓU-ment
+Here you are|Acá tenés|jíer iu ar
+Can I ask you something?|¿Te puedo preguntar algo?|kan ái ask iu SÁM-zing
+I need help|Necesito ayuda|ái níid jelp
+Call the police|Llamá a la policía|kol de po-LÍIS
+I need a doctor|Necesito un médico|ái níid a DÓK-tor
+I'm lost|Estoy perdido|áim lost
+How do I get to...?|¿Cómo llego a...?|jáu du ái guet tu
+Is it far?|¿Queda lejos?|is it far
+Turn left|Doblá a la izquierda|tern left
+Turn right|Doblá a la derecha|tern ráit
+Go straight ahead|Seguí derecho|góu stréit a-JÉD
+A table for two|Una mesa para dos|a TÉI-bol for tu
+The menu, please|La carta, por favor|de MÉ-niu, plíis
+The check, please|La cuenta, por favor|de chek, plíis
+I'm just looking|Solo estoy mirando|áim yast LÚ-king
+Can I try it on?|¿Me lo puedo probar?|kan ái trái it on
+It's too expensive|Es muy caro|its tu iks-PÉN-siv
+Can I pay by card?|¿Puedo pagar con tarjeta?|kan ái péi bái kard
+I have a reservation|Tengo una reserva|ái jav a re-ser-VÉI-shon
+I'm thirsty|Tengo sed|áim ZÉRS-ti
+I feel sick|Me siento mal|ái fíil sik
+I miss you|Te extraño|ái mis iu
+I love you|Te quiero|ái lav iu
+Have fun|Divertite|jav fan
+Enjoy your meal|Buen provecho|in-YÓI ior míil`.split("\n").map(l=>l.split("|"));
+let L=D;
 const DAYS=[0,1,3,7,14,30],DAY=864e5,KEY="tarjetas-en";
 let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 let cur,again=[];
 const $=id=>document.getElementById(id);
 function next(){
  const now=Date.now();
- let due=D.filter(c=>S[c[0]]&&S[c[0]].t<=now);
+ let due=L.filter(c=>S[c[0]]&&S[c[0]].t<=now);
  due.sort((a,b)=>S[a[0]].t-S[b[0]].t);
- cur=due[0]||D.find(c=>!S[c[0]])||null;
- const seen=Object.keys(S).length;
- $("stats").textContent=`Vistas ${seen} de ${D.length}. Para repasar: ${due.length}.`;
+ cur=due[0]||L.find(c=>!S[c[0]])||null;
+ const seen=L.filter(c=>S[c[0]]).length;
+ $("stats").textContent=`Vistas ${seen} de ${L.length}. Para repasar: ${due.length}.`;
  $("card").hidden=$("front").hidden=!cur;$("back").hidden=true;
  if(!cur){$("msg").textContent="¡Terminaste por hoy! Volvé mañana para repasar.";return}
- $("word").textContent=cur[0];$("pron").textContent="se dice: "+cur[2];$("es").textContent="";
+ $("word").style.fontSize=L===F?"2rem":"";$("word").textContent=cur[0];$("pron").textContent="se dice: "+cur[2];$("es").textContent="";
 }
 function answer(ok){
  const box=ok?Math.min((S[cur[0]]?.b||0)+1,5):0;
@@ -215,6 +319,8 @@ function answer(ok){
  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
  next();
 }
+function mode(l){L=l;$("mw").className=l===D?"":"alt";$("mf").className=l===F?"":"alt";next()}
+$("mw").onclick=()=>mode(D);$("mf").onclick=()=>mode(F);
 $("show").onclick=()=>{$("es").textContent=cur[1];$("front").hidden=true;$("back").hidden=false};
 $("yes").onclick=()=>answer(true);
 $("no").onclick=()=>answer(false);
